@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.perceptron_routes import router as perceptron_router
+from routes.annealing_routes import router as annealing_router
 
 
 app = FastAPI(
@@ -29,6 +30,8 @@ app.add_middleware(
 # Register Routes
 
 app.include_router(perceptron_router)
+app.include_router(annealing_router)
+
 
 
 @app.get("/")
@@ -36,3 +39,6 @@ def home():
     return {
         "message": "GreenBot AI Backend is running"
     }
+
+
+
